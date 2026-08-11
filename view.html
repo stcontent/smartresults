@@ -1,7 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>View Result</title>
+</head>
+
+<body style="margin:0;">
+
 <iframe
-  src="https://script.google.com/macros/s/AKfycbxcujHT0aZ6meTg3t_Bmmr79cMjjsBRa0Q66FAZUkl-i31Am4xNgZcBw4kpvPagYkNE/exec"
+  id="resultFrame"
   width="100%"
   height="900"
-  style="border: none;"
+  style="border:none;"
   allowfullscreen>
 </iframe>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const exam = params.get("exam") || "";
+
+  const appUrl =
+    "https://script.google.com/macros/s/AKfycbxcujHT0aZ6meTg3t_Bmmr79cMjjsBRa0Q66FAZUkl-i31Am4xNgZcBw4kpvPagYkNE/exec";
+
+  document.getElementById("resultFrame").src =
+    appUrl + "?exam=" + encodeURIComponent(exam) + "&auto=1";
+</script>
+
+</body>
+</html>
